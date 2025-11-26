@@ -1,11 +1,10 @@
-import asyncio
-from unittest.mock import AsyncMock, MagicMock, patch
+from unittest.mock import MagicMock, patch
 
 import pytest
-from llm.plugins import load_plugins, pm
 from genai_processors.processor import ProcessorPart
+from llm.plugins import load_plugins, pm
 
-from llm_deep_research import GenAIProcessorsAsyncResearch
+from llm_deep_research.genai_processors import GenAIProcessorsAsyncResearch
 
 
 def test_plugin_is_installed():
@@ -16,7 +15,7 @@ def test_plugin_is_installed():
 
 
 @pytest.mark.asyncio
-@patch("llm_deep_research.ResearchAgent")
+@patch("llm_deep_research.genai_processors.ResearchAgent")
 async def test_GenAIProcessorsAsyncResearch_execute(ResearchAgent):
     researcher = ResearchAgent.return_value
 
@@ -42,6 +41,6 @@ async def test_GenAIProcessorsAsyncResearch_execute(ResearchAgent):
 
     assert actual == [
         "--- \n *Status*: doing...",
-        "# Final synthesized research\n\n  DONE!"
+        "# Final synthesized research\n\n  DONE!",
     ]
     ResearchAgent.assert_called_once_with(api_key="test-key")
