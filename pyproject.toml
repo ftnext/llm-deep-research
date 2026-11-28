@@ -24,6 +24,7 @@ dependencies = [
     "genai-processors>=1.0.5",
     "google-adk>=1.19.0",
     "llm",
+    "openai>=3.33.0",
     "opentelemetry-instrumentation-google-genai>=0.3b0",
     "opentelemetry-sdk>=1.35.0",
 ]
