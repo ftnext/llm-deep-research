@@ -27,6 +27,21 @@ llm -m genai-processors-research 'Research the best things about owning dalmatia
 
 Also supports `--async`.
 
+### OpenAI Agents API research
+
+Set `OPENAI_API_KEY` or save an OpenAI key with `llm keys set openai`.
+Use a project with access to the [OpenAI Agents API](https://developers.openai.com/api/docs/guides/agents-api/quickstart)
+and `gpt-6.2-sol`.
+
+```bash
+llm -m openai-agents-research 'Research the best things about owning dalmatians!' > report.md
+```
+
+The model uses web search in an OpenAI-hosted session. Progress appears on
+standard error while the research runs. The completed report is written as
+Markdown to standard output, so you can redirect it to a file as shown above.
+Use the synchronous CLI; `--async` is unavailable for this model.
+
 ## Development
 
 To set up this plugin locally, first checkout the code. Then create a new virtual environment:
