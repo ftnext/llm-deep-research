@@ -8,15 +8,20 @@ import llm
 from genai_processors import content_api, streams
 from genai_processors.examples.research import ResearchAgent
 from genai_processors.processor import ProcessorPart
-from opentelemetry._events import set_event_logger_provider
 from opentelemetry._logs import get_logger_provider, set_logger_provider
 from opentelemetry.instrumentation.google_genai import GoogleGenAiSdkInstrumentor
-from opentelemetry.sdk._events import EventLoggerProvider
 from opentelemetry.sdk._logs import LoggerProvider
 from opentelemetry.sdk._logs.export import BatchLogRecordProcessor, ConsoleLogExporter
 from opentelemetry.sdk.trace import TracerProvider
 from opentelemetry.sdk.trace.export import BatchSpanProcessor, ConsoleSpanExporter
 from opentelemetry.trace import get_tracer_provider, set_tracer_provider
+
+# Older Google GenAI instrumentation uses the legacy Events API.
+try:
+    from opentelemetry import _events as event_api
+    from opentelemetry.sdk import _events as event_sdk
+except ImportError:
+    event_api = event_sdk = None
 
 
 def render_part(part: ProcessorPart) -> None:
@@ -55,7 +60,8 @@ class GenAIProcessorsResearch(llm.KeyModel):
             get_logger_provider().add_log_record_processor(
                 BatchLogRecordProcessor(ConsoleLogExporter(out=out))
             )
-            set_event_logger_provider(EventLoggerProvider())
+            if event_api is not None and event_sdk is not None:
+                event_api.set_event_logger_provider(event_sdk.EventLoggerProvider())
 
             GoogleGenAiSdkInstrumentor().instrument()
 
